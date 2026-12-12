@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="nl" class="bg-[#F4F1EB] text-[#161616] selection:bg-[#E2DBCE] selection:text-black m-0 p-0 overflow-x-hidden scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stijn.mp4 | Director & Cinematographer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F4F1EB',
+                        charcoal: '#161616',
+                        glassWhite: 'rgba(255, 255, 255, 0.45)',
+                        glassDark: 'rgba(22, 22, 22, 0.75)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F1EB;
+        }
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Glassmorphism styling */
+        .glass-panel-light {
+            background: rgba(244, 241, 235, 0.65);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-panel-dark {
+            background: rgba(22, 22, 22, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Analoge korreloverlay voor textuur */
+        .analog-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 99;
+        }
+        
+        /* Custom scrollbar weergave */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F4F1EB; }
+        ::-webkit-scrollbar-thumb { background: #D5CFC4; border-radius: 10px; }
+
+        /* Hide scrollbar voor reviews */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Filmrol design met perforaties */
+        .filmstrip-card {
+            position: relative;
+            background-color: #ffffff;
+            padding: 2rem 3.5rem;
+            border-radius: 0.5rem;
+        }
+        .filmstrip-card::before, .filmstrip-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 32px;
+            background-color: #ffffff;
+            background-image: radial-gradient(circle, #F4F1EB 5px, transparent 6px);
+            background-size: 100% 28px;
+            background-position: center;
+        }
+        .filmstrip-card::before { left: 0; border-right: 1px solid rgba(0,0,0,0.03); }
+        .filmstrip-card::after { right: 0; border-left: 1px solid rgba(0,0,0,0.03); }
+
+        /* Scrolleffect woorden Contactsectie */
+        .word-spinner-container {
+            display: inline-grid;
+            height: 1.4em;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+        .word-spinner {
+            display: flex;
+            flex-direction: column;
+            animation: spinWords 15s infinite cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .word-spinner > span {
+            height: 1.4em;
+            line-height: 1.4em;
+            display: block;
+        }
+        @keyframes spinWords {
+            0%, 13% { transform: translateY(0); }
+            16%, 30% { transform: translateY(-16.666%); }
+            33%, 46% { transform: translateY(-33.333%); }
+            50%, 63% { transform: translateY(-50%); }
+            66%, 79% { transform: translateY(-66.666%); }
+            83%, 96% { transform: translateY(-83.333%); }
+            99.99% { transform: translateY(-83.333%); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <div class="analog-grain"></div>
+
+    <header class="fixed top-0 left-0 w-full px-4 py-6 md:px-8 flex flex-col md:flex-row justify-between items-center z-50 pointer-events-none gap-4 md:gap-0">
+        
+        <div class="pointer-events-auto flex items-center space-x-2 bg-charcoal/80 backdrop-blur-md border border-white/10 px-6 py-3 rounded-full shadow-lg">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+            <a href="#home" class="font-editorial italic text-lg md:text-xl font-bold tracking-tight text-white flex items-center">
+                stijn<span class="text-transparent bg-clip-text bg-gradient-to-r from-red-700 via-rose-600 to-red-500">.mp4</span>
+            </a>
+        </div>
+        
+        <nav class="pointer-events-auto hidden md:flex items-center space-x-3">
+            <a href="#home" class="bg-charcoal/80 backdrop-blur-md border border-white/10 px-6 py-3 rounded-full shadow-lg text-white hover:bg-red-800 hover:text-white transition-colors duration-300 text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center h-full">Home</a>
+            <a href="#stories" class="bg-charcoal/80 backdrop-blur-md border border-white/10 px-6 py-3 rounded-full shadow-lg text-white hover:bg-red-800 hover:text-white transition-colors duration-300 text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center h-full">Selected Videos</a>
+            <a href="#over" class="bg-charcoal/80 backdrop-blur-md border border-white/10 px-6 py-3 rounded-full shadow-lg text-white hover:bg-red-800 hover:text-white transition-colors duration-300 text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center h-full">About Me</a>
+        </nav>
+
+        <div class="pointer-events-auto">
+            <a href="#contact" class="text-xs uppercase tracking-widest font-semibold px-6 py-3 bg-gradient-to-r from-red-800 via-red-600 to-rose-600 text-white hover:bg-[#6d1b2a] rounded-full transition-all duration-300 flex items-center h-full">
+                Collab <i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 w-full">
+
+        <section id="home" data-theme="light" class="min-h-screen w-full flex flex-col justify-center pt-24 px-6 md:px-12 relative overflow-hidden">
+            
+            <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#F4F1EB]">
+                <iframe class="absolute top-1/2 left-1/2 w-[300vw] h-[300vh] lg:w-[150vw] lg:h-[150vh] -translate-x-1/2 -translate-y-1/2" 
+                    src="https://www.youtube.com/embed/Kb5HdMQXMls?autoplay=1&mute=1&controls=0&loop=1&playlist=Kb5HdMQXMls&playsinline=1&enablejsapi=1" 
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>
+                </iframe>
+                <div class="absolute inset-0 bg-[#F4F1EB]/85 z-10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full max-w-7xl mx-auto relative z-10">
+                
+                <div class="lg:col-span-6 space-y-8 z-10">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-r from-red-900 to-rose-800 text-[10px] md:text-xs tracking-wider uppercase font-semibold text-white shadow-lg shadow-red-900/20">
+                        Cinematic Storytelling
+                    </div>
+                    <h1 class="font-editorial text-5xl md:text-7xl lg:text-8xl leading-[1.12] tracking-tight text-charcoal font-semibold">
+                        Crafting<br>
+                        <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">visual</span><br>
+                        stories.
+                    </h1>
+                    <p class="text-charcoal/70 text-base md:text-lg max-w-md font-light leading-relaxed">
+                        Bewegend beeld is het mooist…<br>wanneer het je hart even doet stilstaan.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-6 pt-2">
+                        <a href="#stories" class="px-8 py-4 bg-charcoal text-white hover:bg-red-800 text-xs uppercase tracking-widest font-semibold transition-all duration-300 rounded-lg shadow-md hover:shadow-lg">
+                            Kijk mijn video's <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 flex justify-center relative perspective-[1000px]">
+                    <div class="tilt-card relative w-full aspect-[4/3] md:aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl glass-panel-light p-3 transform-gpu">
+                        <div class="tilt-content w-full h-full rounded-xl overflow-hidden relative transition-all duration-300">
+                            <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-black">
+                                <iframe class="absolute top-1/2 left-1/2 w-[300%] h-[300%] -translate-x-1/2 -translate-y-1/2 pointer-events-none" 
+                                    src="https://www.youtube.com/embed/Kb5HdMQXMls?autoplay=1&mute=1&controls=0&loop=1&playlist=Kb5HdMQXMls&playsinline=1&enablejsapi=1" 
+                                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-60 z-10">
+                <span class="text-[9px] tracking-widest uppercase text-charcoal/50">Scroll to explore</span>
+                <i class="fa-solid fa-chevron-down text-charcoal text-[10px] animate-bounce"></i>
+            </div>
+        </section>
+
+        <section id="stories" data-theme="dark" class="bg-gradient-to-b from-[#4A0F18] via-[#6A1B2C] to-[#4A0F18] text-white">
+            
+            <div class="relative flex flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-12">
+                <div class="absolute inset-0 flex justify-center items-center pointer-events-none opacity-40">
+                    <div class="w-[600px] h-[600px] bg-gradient-to-tr from-orange-500/50 via-yellow-400/40 to-transparent blur-[120px] rounded-full"></div>
+                </div>
+                
+                <span class="text-white/50 text-xs tracking-[0.3em] uppercase font-bold block mb-4 relative z-10">// CINEMATIC PORTFOLIO</span>
+                <h2 class="font-editorial text-5xl md:text-8xl tracking-tight font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F4F1EB] via-[#E2DBCE] to-[#bfb8ae] relative z-10 text-center drop-shadow-2xl">
+                    Selected Videos
+                </h2>
+                <div class="mt-6 relative z-10 text-center max-w-2xl mx-auto">
+                    <p class="text-white/70 text-sm md:text-base font-light leading-relaxed">
+                        Videografie is de schoonste stiel. In een paar minutes kunt ge mensen meenemen op reis, mensen dingen doen voelen, zonder dat ge daarvoor ook maar één woord hoeft uit te spreken. Het is de puurste vorm van magie: een blik, een ademhaling, een streep licht, samengebracht tot iets dat raakt tot in de kern.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 01 / BRAND FILM: HVZ Oost -->
+            <div class="w-full flex items-center justify-center relative px-6 md:px-12 py-12 bg-gradient-to-b from-[#050505] to-[#1a0a05]">
+                <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 perspective-[1000px]">
+                    <div class="lg:col-span-7 rounded-2xl p-1">
+                        <div class="tilt-card glass-panel-dark border border-orange-500/20 p-2 rounded-2xl shadow-2xl shadow-orange-900/20 transform-gpu">
+                            <div class="relative rounded-xl overflow-hidden bg-black" style="aspect-ratio:20/9">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/RC9jepcf748?enablejsapi=1" title="HVZ Oost - Een warm nest" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-6 lg:pl-6">
+                        <span class="text-orange-400 text-xs tracking-widest font-semibold uppercase">01 / BRAND FILM</span>
+                        <h3 class="font-editorial text-4xl md:text-5xl text-white font-bold">Brandweer HVZ Oost</h3>
+                        <p class="text-white/70 font-light leading-relaxed text-lg">
+                            Brandweerzone HVZ Oost in beeld brengen als het warme nest dat ze zijn? Oranjegeel licht, gloeiende vuurtinten doen het trekwerk om de duffe kleedkamer om te toveren tot een sfeervolle, cinematische interviewset. De mensen doen de rest. Ik luister.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 / PODCAST: Pastoor Bart -->
+            <div class="w-full flex items-center justify-center relative px-6 md:px-12 py-12 bg-gradient-to-b from-[#1a0a05] to-[#050a1a]">
+                <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 perspective-[1000px]">
+                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-6 lg:pr-6">
+                        <span class="text-blue-400 text-xs tracking-widest font-semibold uppercase">02 / PODCAST</span>
+                        <h3 class="font-editorial text-4xl md:text-5xl text-white font-bold">Pastoor Bart</h3>
+                        <p class="text-white/70 font-light leading-relaxed text-lg">
+                            Jongeren hebben vragen over de kerk, en over geloven. Veel vragen. En pastoor Bart beantwoordt ze allemaal, vanuit de kathedraal van Antwerpen. De podcast met de mooiste ‘studio’ ter wereld. Na de openingsuren geshoot, tijdens de avondlijke en nachtelijke uren. De blauwe belichting in de nisjes geeft een extra hemelse gloed. De blitse intro en de grafische animaties throughout, zorgen dat het hapklaar is voor de jeugd. En Hij zag dat het goed was…
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 order-1 lg:order-2 rounded-2xl p-1">
+                        <div class="tilt-card glass-panel-dark border border-blue-500/20 p-2 rounded-2xl shadow-2xl shadow-blue-900/20 transform-gpu">
+                            <div class="relative aspect-video rounded-xl overflow-hidden bg-black">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/nTk-Jof0LUU?enablejsapi=1" title="Pastoor Bart - intro" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 / REPORTAGE: Marta -->
+            <div class="w-full flex items-center justify-center relative px-6 md:px-12 py-12 bg-gradient-to-b from-[#050a1a] to-[#051a0d]">
+                <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 perspective-[1000px]">
+                    <div class="lg:col-span-7 rounded-2xl p-1">
+                        <div class="tilt-card glass-panel-dark border border-emerald-500/20 p-2 rounded-2xl shadow-2xl shadow-emerald-900/20 transform-gpu">
+                            <div class="relative aspect-video rounded-xl overflow-hidden bg-black">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/_EWgSGqKhA8?si=Z6y_Uf_2Yv1gLzV9&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-6 lg:pl-6">
+                        <span class="text-emerald-400 text-xs tracking-widest font-semibold uppercase">03 / REPORTAGE</span>
+                        <h3 class="font-editorial text-4xl md:text-5xl text-white font-bold">Marta</h3>
+                        <p class="text-white/70 font-light leading-relaxed text-lg">
+                            Ja, jongeren geloven nog! Drie prachtige jongvolwassenen getuigen voor de camera en geven een inkijk in hun leven. We zien in deze intieme portretten hoe God hen inspireert om de best versie van zichzelf te worden, te zijn en te blijven. Poëtische sfeervolle vertelvideo’s, waar de tijd wat trager mag tikken.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 / WEDDING FILM: Jason & Joke -->
+            <div class="w-full flex items-center justify-center relative px-6 md:px-12 py-12 bg-gradient-to-b from-[#051a0d] to-[#1a0505]">
+                <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 perspective-[1000px]">
+                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-6 lg:pr-6">
+                        <span class="text-red-500 text-xs tracking-widest font-semibold uppercase">04 / WEDDING FILM</span>
+                        <h3 class="font-editorial text-4xl md:text-5xl text-white font-bold">Jason & Joke</h3>
+                        <p class="text-white/70 font-light leading-relaxed text-lg">
+                            Een goede voorbereiding is: welke momenten wil het koppel, welke shots wil je erin, wie is wie in de familie, welke stijl heeft het koppel... Maar dat is maar de helft. De echte magie ligt in ontvanklijk zijn en openstaan voor de schoonheid die zich om je heen ontplooit: de vader die stiekem komt piepen naar zijn dochter in haar trouwjurk, de tante die stiekem met een zakdoekje een traantje wegpinkt tijdens de ceremonie, de bruid die plots danst met haar kleine neefje… Het zijn die dingen die de dag maken, maar ook de momenten die zo wegglippen als niemand ze op beeld vangt…
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 order-1 lg:order-2 rounded-2xl p-1">
+                        <div class="tilt-card glass-panel-dark border border-red-900/40 p-2 rounded-2xl shadow-2xl shadow-red-900/20 transform-gpu">
+                            <div class="relative aspect-video rounded-xl overflow-hidden bg-black flex items-center justify-center">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/_lqzOSw29CI?enablejsapi=1" title="Trouwvideo Jason &amp; Joke" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- About Me Sectie -->
+        <section id="over" data-theme="light" class="bg-[#F4F1EB] relative z-10">
+            
+            <div class="relative flex flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-24 bg-gradient-to-b from-[#4A0F18] via-[#6A1B2C] to-[#4A0F18]">
+                <div class="absolute inset-0 flex justify-center items-center pointer-events-none opacity-40">
+                    <div class="w-[600px] h-[600px] bg-gradient-to-tr from-orange-500/50 via-yellow-400/40 to-transparent blur-[120px] rounded-full"></div>
+                </div>
+                
+                <span class="text-white/50 text-xs tracking-[0.3em] uppercase font-bold block mb-4 relative z-10">// ACHTER DE LENS</span>
+                <h2 class="font-editorial text-5xl md:text-8xl tracking-tight font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F4F1EB] via-[#E2DBCE] to-[#bfb8ae] relative z-10 text-center drop-shadow-2xl">
+                    About Me
+                </h2>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row gap-8 items-stretch pb-0">
+                
+                <div class="lg:w-1/3 py-16 flex flex-col justify-center order-1">
+                    <div class="space-y-4 mb-6">
+                        <h3 class="font-editorial text-3xl md:text-4xl text-charcoal font-semibold leading-tight">
+                            Hi, ik ben Stijn. Videograaf.
+                        </h3>
+                    </div>
+                    <p class="text-charcoal/80 font-light text-base leading-relaxed mb-4">
+                        Geen twee verhalen zijn hetzelfde, dus geen twee projecten volgen dezelfde vliegroute. Van een brandweerkazerne vol adrenaline tot een bruid die zich klaarmaakt in de veranda: we navigeren per verhaal naar de juiste stem, het juiste tempo, de juiste kleur.
+                    </p>
+                    <p class="text-charcoal/80 font-light text-base leading-relaxed">
+                        Ik kom uit de taal en het onderwijs - en dat proef je. Video is mooie beeldjes maken, jazeker, maar het is óók begeesteren en ontroeren, je publiek meenemen op een trip... En het is niet alleen wat je vertelt, maar ook hóé je het vertelt. Licht, cadrage, locatie, opbouw en stiltes: ze zeggen meer dan de mooiste zin. Video is ook schrappen, weer toevoegen, de koers omgooien en opnieuw beginnen. Net zolang zoeken tot het verhaal zichzelf vertelt. Want dan zit het goed. Let’s fly together!
+                    </p>
+                </div>
+
+                <div class="lg:w-1/3 py-16 relative flex flex-col justify-center order-2 lg:order-3">
+                    
+                    <div class="relative w-full h-[450px]">
+                        <div class="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#F4F1EB] to-transparent z-10 pointer-events-none"></div>
+                        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F4F1EB] to-transparent z-10 pointer-events-none"></div>
+                        
+                        <!-- High-end 'Scroll voor meer' indicator -->
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center">
+                            <span class="bg-white/80 backdrop-blur-md px-5 py-2.5 rounded-full text-[10px] tracking-widest uppercase font-bold text-charcoal shadow-lg animate-pulse border border-charcoal/10 flex items-center gap-2">
+                                Scroll voor meer <i class="fa-solid fa-arrow-down"></i>
+                            </span>
+                        </div>
+                        
+                        <div id="review-scroll" class="h-full overflow-y-auto scrollbar-hide py-6 space-y-6 overscroll-contain pb-20">
+                            
+                            <!-- Nieuwe review Ilse Janssens bovenaan -->
+                            <div class="filmstrip-card w-full shadow-lg mx-auto">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-bold text-xs">I</div>
+                                    <h4 class="font-bold text-charcoal text-sm">Ilse Janssens</h4>
+                                </div>
+                                <p class="text-charcoal/70 font-light text-sm italic">"Stijn slaagde erin om het DNA van Emmaüs helemaal tot zijn recht te laten komen in de verhalen van Tanne, Jymco, Rowie, Winnie en Vinci. Dat de vlog met Tanne een award won op de Video Experience Day was een leuk extraatje én erkenning door de professionals in de sector. Tanne en Jymco zitten nog altijd in mijn presentaties voor studenten of HR-congressen."</p>
+                                <span class="text-[10px] uppercase tracking-widest text-charcoal/40 font-semibold block mt-3">— Coördinator HR & Community Emmaüs</span>
+                            </div>
+
+                            <div class="filmstrip-card w-full shadow-lg mx-auto">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-xs">M</div>
+                                    <h4 class="font-bold text-charcoal text-sm">Milan V. (HVZ)</h4>
+                                </div>
+                                <p class="text-charcoal/70 font-light text-sm italic">"Stijn tilde onze visie naar een cinematisch niveau. Zijn begrip van licht is ongekend."</p>
+                            </div>
+
+                            <div class="filmstrip-card w-full shadow-lg mx-auto">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">B</div>
+                                    <h4 class="font-bold text-charcoal text-sm">Pastoor Bart</h4>
+                                </div>
+                                <p class="text-charcoal/70 font-light text-sm italic">"Uiterst professioneel. Wat me opviel was zijn vermogen om met een compacte setup beelden te schieten als een tv-productie."</p>
+                            </div>
+
+                            <div class="filmstrip-card w-full shadow-lg mx-auto">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">A</div>
+                                    <h4 class="font-bold text-charcoal text-sm">Anoniem</h4>
+                                </div>
+                                <p class="text-charcoal/70 font-light text-sm italic">"Gepassioneerd, onzichtbaar op de dag zelf, en een fantastisch oog voor detail. Heeft onze verwachtingen overtroffen."</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/3 flex items-end justify-center relative mt-auto order-3 lg:order-2 pt-12 lg:pt-0">
+                    <img src="foto-stijn.png" alt="Portret van Stijn" class="w-full max-w-[600px] object-contain object-bottom -scale-x-100 relative z-20 block" style="margin-bottom: 0px;">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Sectie -->
+        <section id="contact" data-theme="dark" class="relative min-h-[80vh] flex flex-col justify-center items-center bg-[#050505] z-10 py-32 px-6 border-t-2 border-[#161616]">
+            <div class="text-center max-w-4xl relative z-20 w-full flex flex-col items-center">
+                
+                <h2 class="font-editorial text-5xl md:text-7xl lg:text-8xl leading-[1.12] tracking-tight font-semibold text-center mb-16">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#F4F1EB] via-[#E2DBCE] to-[#bfb8ae]">Tell me your story and let's make it</span><br>
+                    <!-- Animated Word Spinner -->
+                    <span class="word-spinner-container text-center block mx-auto">
+                        <span class="word-spinner">
+                            <span><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">cinematic</span><span class="text-[#E2DBCE] not-italic">.</span></span>
+                            <span><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">magical</span><span class="text-[#E2DBCE] not-italic">.</span></span>
+                            <span><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">mystical</span><span class="text-[#E2DBCE] not-italic">.</span></span>
+                            <span><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">breathtaking</span><span class="text-[#E2DBCE] not-italic">.</span></span>
+                            <span><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">last</span><span class="text-[#E2DBCE] not-italic">.</span></span>
+                            <span><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-red-900 via-red-700 to-rose-700">cinematic</span><span class="text-[#E2DBCE] not-italic">.</span></span>
+                        </span>
+                    </span>
+                </h2>
+                
+                <div class="flex justify-center pb-12">
+                    <a href="mailto:stijn@stijn.mp4" id="magnetic-btn" class="inline-block px-12 py-6 bg-gradient-to-r from-red-800 via-red-600 to-rose-600 rounded-full font-sans font-black tracking-tighter uppercase text-sm shadow-xl shadow-red-600/20 hover:shadow-red-500/50 text-white transform transition-all duration-300">
+                        STIJN@STIJN.MP4
+                    </a>
+                </div>
+
+                <div class="w-full flex flex-col md:flex-row justify-between items-center text-[10px] text-zinc-500 tracking-[0.25em] uppercase pt-12 gap-6 border-t border-white/10 mt-12">
+                    <p>© 2026 STIJN.MP4 — DIRECTING & CINEMATOGRAPHY</p>
+                    <div class="flex space-x-8">
+                        <a href="#" class="hover:text-white transition-colors">Vimeo</a>
+                        <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // 3D KANTEL (TILT) EFFECT VOOR DE VIDEO KADERS
+        const tiltCards = document.querySelectorAll('.tilt-card');
+
+        tiltCards.forEach(card => {
+            gsap.set(card, { transformPerspective: 1000, transformStyle: "preserve-3d" });
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const xNorm = (x / rect.width - 0.5) * 2; 
+                const yNorm = (y / rect.height - 0.5) * 2; 
+                
+                const maxTilt = 6; 
+                
+                gsap.to(card, {
+                    rotateX: yNorm * -maxTilt,
+                    rotateY: xNorm * maxTilt,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    rotateX: 0,
+                    rotateY: 0,
+                    duration: 1,
+                    ease: "elastic.out(1, 0.4)"
+                });
+            });
+        });
+
+        // SCROLL LOCK VOOR REVIEWS
+        const reviewContainer = document.getElementById('review-scroll');
+
+        if (reviewContainer) {
+            reviewContainer.addEventListener('wheel', function(e) {
+                const currentScroll = reviewContainer.scrollTop;
+                const maxScroll = reviewContainer.scrollHeight - reviewContainer.clientHeight;
+                
+                if (e.deltaY > 0 && currentScroll < maxScroll - 1) {
+                    e.preventDefault(); 
+                    reviewContainer.scrollTop += e.deltaY;
+                }
+                else if (e.deltaY < 0 && currentScroll > 1) {
+                    e.preventDefault(); 
+                    reviewContainer.scrollTop += e.deltaY;
+                }
+            }, { passive: false });
+
+            let touchStartY = 0;
+            reviewContainer.addEventListener('touchstart', function(e) {
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            reviewContainer.addEventListener('touchmove', function(e) {
+                const touchEndY = e.touches[0].clientY;
+                const touchDeltaY = touchStartY - touchEndY; 
+                const currentScroll = reviewContainer.scrollTop;
+                const maxScroll = reviewContainer.scrollHeight - reviewContainer.clientHeight;
+
+                if (touchDeltaY > 0 && currentScroll < maxScroll - 1) {
+                    e.preventDefault();
+                    reviewContainer.scrollTop += touchDeltaY;
+                } else if (touchDeltaY < 0 && currentScroll > 1) {
+                    e.preventDefault();
+                    reviewContainer.scrollTop += touchDeltaY;
+                }
+                touchStartY = touchEndY;
+            }, { passive: false });
+        }
+
+        // MAGNETIC BUTTON EFFECT
+        const magneticBtn = document.getElementById('magnetic-btn');
+        if(magneticBtn) {
+            magneticBtn.addEventListener('mousemove', (e) => {
+                const bound = magneticBtn.getBoundingClientRect();
+                const x = e.clientX - bound.left - (bound.width / 2);
+                const y = e.clientY - bound.top - (bound.height / 2);
+                gsap.to(magneticBtn, { x: x * 0.35, y: y * 0.35, duration: 0.3 });
+            });
+            magneticBtn.addEventListener('mouseleave', () => {
+                gsap.to(magneticBtn, { x: 0, y: 0, duration: 0.4, ease: "elastic.out(1, 0.3)" });
+            });
+        }
+    </script>
+<style>
+.film{position:relative;width:100%;height:100%;color:white;background:black}
+.film:has(video[aria-label="Een warm nest"]) video{object-fit:cover}
+.film video{width:100%;height:100%;object-fit:contain;cursor:pointer}
+.film button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#0005;border:1px solid #fff9;display:grid;place-items:center}
+.film button:before{content:"";border:solid transparent;border-width:10px 0 10px 17px;border-left-color:white;margin-left:4px}
+.film.started button{left:6px;top:auto;bottom:2px;transform:none;width:44px;height:44px;background:none;border:none}
+.film.running button:before{border:solid white;border-width:0 4px;width:13px;height:16px;margin:0}
+.film input{position:absolute;left:54px;bottom:2px;width:calc(100% - 74px);appearance:none;height:44px;background:linear-gradient(to right,white var(--t,0%),#ffffff66 0) center/100% 3px no-repeat;cursor:pointer}
+.film input::-webkit-slider-thumb{appearance:none;background:white;width:10px;height:10px;border-radius:100%}
+.film.started:after{content:"";position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(transparent,#0009);pointer-events:none}
+.film :is(button,input){z-index:2;transition:opacity .2s}
+.film.idle:not(:has(:focus-visible)) :is(button,input),.film.idle:after{opacity:0;pointer-events:none}
+</style>
+<script>
+document.querySelectorAll('iframe.w-full').forEach((frame,i)=>{
+ const file=['hvz','pastoor-bart','marta','jason-joke'][i]
+ const box=document.createElement('div')
+ box.className='film'
+ box.innerHTML='<video playsinline preload="metadata"></video><button aria-label="Afspelen"></button><input hidden type="range" min="0" max="1000" value="0" aria-label="Door de video spoelen">'
+ const [v,b,s]=box.children
+ v.setAttribute('aria-label',['Een warm nest','Pastoor Bart','Marta','Jason en Joke'][i])
+ let timer
+ function wake(){
+   clearTimeout(timer)
+   box.classList.remove('idle')
+   if(!v.paused) timer=setTimeout(()=>box.classList.add('idle'),2000)
+ }
+ box.onpointermove=box.onpointerdown=box.onkeydown=wake
+ v.onclick=b.onclick=()=>v.paused?v.play().catch(wake):v.pause()
+ v.onplay=()=>{
+   document.querySelectorAll('.film video').forEach(other=>{if(other!==v)other.pause()})
+   box.classList.add('started','running')
+   b.setAttribute('aria-label','Pauzeren')
+   s.hidden=false
+   wake()
+ }
+ v.onpause=()=>{box.classList.remove('running');b.setAttribute('aria-label','Afspelen');wake()}
+ s.oninput=()=>{if(Number.isFinite(v.duration))v.currentTime=v.duration*s.value/1000;wake()}
+ v.ontimeupdate=()=>{s.value=1000*v.currentTime/v.duration||0;s.style.setProperty('--t',s.value/10+'%')}
+ v.onerror=()=>box.replaceWith(frame)
+ function mount(){if(i===0)v.poster='hvz.jpg';v.src=file+'.mp4';frame.replaceWith(box)}
+ if(i===0)mount()
+ else fetch(file+'.mp4',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('content-type')?.startsWith('video/'))mount()}).catch(()=>{})
+})
+</script>
+</body>
+</html>
